@@ -21,7 +21,7 @@
 
 รีโปต้องเป็น Public เพื่อใช้ GitHub Pages บนแพ็กเกจฟรี การ deploy ใช้ GitHub Actions ที่เตรียมไว้ใน `.github/workflows/deploy-pages.yml`
 
-1. ใน GitHub เปิด Settings > Secrets and variables > Actions แล้วเพิ่ม `VITE_SUPABASE_URL` และ `VITE_SUPABASE_PUBLISHABLE_KEY` จาก Supabase project
+1. ใน GitHub เปิด Settings > Secrets and variables > Actions > Variables แล้วเพิ่ม `VITE_SUPABASE_URL` และ `VITE_SUPABASE_PUBLISHABLE_KEY` จาก Supabase project
 2. เปิด Settings > Pages แล้วตั้ง Source เป็น GitHub Actions
 3. Push โค้ดไป branch `main` หรือสั่ง workflow `Deploy Task-Mate to GitHub Pages` ที่แท็บ Actions
 4. เว็บจะอยู่ที่ `https://blacksitez.github.io/Task-Mate/`
