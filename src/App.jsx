@@ -14,6 +14,7 @@ const MODAL_TITLES = {
   rename: 'เปลี่ยนชื่อลิสต์',
   private: 'สร้างลิสต์ส่วนตัว',
   group: 'ลิสต์กลุ่ม',
+  lists: 'ลิสต์ทั้งหมด',
   auth: 'เข้าสู่ระบบ',
   profile: 'โปรไฟล์ของฉัน',
 }
@@ -650,8 +651,9 @@ function App() {
       </main>
 
       <nav className="mobile-nav">
-        <button className="selected">ภาพรวม</button>
-        <button onClick={() => setFilter('mine')}>งานของฉัน</button>
+        <button className={filter === 'all' ? 'selected' : ''} aria-current={filter === 'all' ? 'page' : undefined} onClick={() => setFilter('all')}>ภาพรวม</button>
+        <button onClick={() => setModal('lists')}>ลิสต์</button>
+        <button className={filter === 'mine' ? 'selected' : ''} aria-current={filter === 'mine' ? 'page' : undefined} onClick={() => setFilter('mine')}>งานของฉัน</button>
         <button onClick={() => setModal('task')}>เพิ่มงาน</button>
         <button className="mobile-profile-button" onClick={openProfile}>
           <img className="avatar mobile-avatar" src={profile.avatar_url || DEFAULT_AVATAR} alt="" />
@@ -783,6 +785,58 @@ function App() {
                   <button className="primary">สร้างลิสต์</button>
                 </div>
               </form>
+            )}
+
+            {modal === 'lists' && (
+              <div className="list-manager">
+                <section className="list-manager-section">
+                  <div className="list-manager-heading">
+                    <h3>ลิสต์ส่วนตัว</h3>
+                    <button type="button" className="secondary" onClick={() => setModal('private')}>สร้างลิสต์</button>
+                  </div>
+                  <div className="list-manager-items">
+                    {localLists.map(item => (
+                      <button
+                        type="button"
+                        className={`list-manager-item ${!isShared && selectedLocalId === item.id ? 'selected' : ''}`}
+                        aria-current={!isShared && selectedLocalId === item.id ? 'page' : undefined}
+                        key={item.id}
+                        onClick={() => {
+                          setSelectedLocalId(item.id)
+                          setSelectedRemoteId('')
+                          setRemoteBoard(null)
+                          setModal('')
+                        }}
+                      >
+                        <span>{item.title}</span>
+                        <small>บันทึกในอุปกรณ์นี้</small>
+                      </button>
+                    ))}
+                  </div>
+                </section>
+
+                <section className="list-manager-section">
+                  <div className="list-manager-heading">
+                    <h3>ลิสต์กลุ่ม</h3>
+                    <button type="button" className="primary" onClick={() => setModal('group')}>สร้างหรือเข้าร่วม</button>
+                  </div>
+                  <div className="list-manager-items">
+                    {remoteBoards.map(item => (
+                      <button
+                        type="button"
+                        className={`list-manager-item ${selectedRemoteId === item.id ? 'selected' : ''}`}
+                        aria-current={selectedRemoteId === item.id ? 'page' : undefined}
+                        key={item.id}
+                        onClick={() => openRemoteBoard(item.id).then(() => setModal('')).catch(error => setMessage(errorText(error), 'error'))}
+                      >
+                        <span>{item.name}</span>
+                        <small>รหัสเชิญ {item.invite_code}</small>
+                      </button>
+                    ))}
+                    {!remoteBoards.length && <p className="list-manager-empty">ยังไม่มีลิสต์กลุ่ม สร้างลิสต์หรือใส่รหัสเพื่อเข้าร่วมได้</p>}
+                  </div>
+                </section>
+              </div>
             )}
 
             {modal === 'group' && (

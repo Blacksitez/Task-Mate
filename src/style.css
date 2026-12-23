@@ -2057,3 +2057,99 @@ a:focus-visible {
     touch-action: manipulation;
   }
 }
+
+.list-manager {
+  display: grid;
+  gap: 18px;
+}
+
+.list-manager-section {
+  min-width: 0;
+}
+
+.list-manager-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 9px;
+}
+
+.list-manager-heading h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.list-manager-heading button {
+  min-height: 42px;
+  flex: none;
+}
+
+.list-manager-items {
+  display: grid;
+  gap: 8px;
+  max-height: 28vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.list-manager-item {
+  display: grid;
+  gap: 3px;
+  width: 100%;
+  min-height: 56px;
+  padding: 10px 13px;
+  border: 1px solid #e4eae5;
+  border-radius: 12px;
+  background: #fff;
+  text-align: left;
+}
+
+.list-manager-item span {
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.list-manager-item small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.list-manager-item.selected {
+  border-color: #a9c8b0;
+  background: #f0f7f1;
+  color: #215a3d;
+}
+
+.list-manager-empty {
+  margin: 0;
+  padding: 14px;
+  border: 1px dashed #d9e2da;
+  border-radius: 12px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+@media (max-width: 700px) {
+  .mobile-nav button {
+    gap: 4px;
+    font-size: 12px;
+    line-height: 1.2;
+  }
+
+  .mobile-nav .mobile-profile-button {
+    gap: 2px;
+  }
+
+  .list-manager-heading {
+    align-items: flex-start;
+  }
+
+  .list-manager-heading button {
+    padding-inline: 10px;
+    font-size: 12px;
+  }
+}
