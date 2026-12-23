@@ -1,0 +1,33 @@
+{
+  "name": "task-mate",
+  "version": "1.0.0",
+  "description": "Task-Mate",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "supabase": "supabase"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Blacksitez/Task-Mate.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/Blacksitez/Task-Mate/issues"
+  },
+  "homepage": "https://github.com/Blacksitez/Task-Mate#readme",
+  "dependencies": {
+    "@supabase/supabase-js": "2.121.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "6.4.0",
+    "supabase": "3.8.0",
+    "vite": "8.4.5"
+  }
+}
